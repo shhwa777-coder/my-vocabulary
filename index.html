@@ -1,481 +1,509 @@
 
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My English Journey</title>
-
-
-<link rel="manifest" href="manifest.json">
-
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-
-<meta name="theme-color" content="#243b64">
-
-<meta name="apple-mobile-web-app-capable"
-      content="yes">
-
-<meta name="apple-mobile-web-app-status-bar-style"
-      content="default">
-
-<meta name="apple-mobile-web-app-title"
-      content="My English">
-
-
-
-<style>
-
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    background: #f7f8fa;
-    color: #252b36;
-    font-family: Arial, "Malgun Gothic", sans-serif;
-}
-
-header {
-    background: white;
-    padding: 28px 45px;
-    border-bottom: 1px solid #e2e8f0;
-}
-
-header h1 {
-    color: #243b64;
-    font-size: 25px;
-    margin: 0;
-    letter-spacing: 2px;
-}
-
-header p {
-    color: #94a3b8;
-    font-size: 13px;
-    margin: 8px 0 0;
-}
-
-.container {
-    max-width: 1100px;
-    margin: 35px auto;
-    padding: 0 20px;
-}
-
-.stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
-}
-
-.stat {
-    background: white;
-    padding: 25px;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-}
-
-.stat span {
-    color: #64748b;
-    font-size: 14px;
-}
-
-.stat strong {
-    display: block;
-    color: #243b64;
-    font-size: 32px;
-    margin-top: 10px;
-}
-
-.progress {
-    height: 7px;
-    background: #e2e8f0;
-    border-radius: 10px;
-    overflow: hidden;
-    margin-top: 20px;
-}
-
-.progress-bar {
-    height: 100%;
-    background: #243b64;
-    width: 0;
-    transition: width 0.3s;
-}
-
-.progress-text {
-    color: #64748b;
-    text-align: right;
-    font-size: 13px;
-}
-
-.panel {
-    background: white;
-    padding: 25px;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    margin-top: 25px;
-}
-
-button {
-    font-family: inherit;
-    background: #243b64;
-    color: white;
-    border: none;
-    border-radius: 7px;
-    padding: 12px 18px;
-    cursor: pointer;
-    font-size: 13px;
-}
-
-button:hover {
-    filter: brightness(0.95);
-}
-
-button:disabled {
-    opacity: 0.4;
-    cursor: default;
-}
-
-.secondary {
-    background: #edf1f6;
-    color: #243b64;
-}
-
-.danger {
-    background: #fcecec;
-    color: #b91c1c;
-}
-
-.toolbar {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-bottom: 20px;
-}
-
-.tabs {
-    display: flex;
-    gap: 8px;
-    margin: 25px 0;
-}
-
-.tabs button {
-    flex: 1;
-    padding: 15px;
-    background: #edf1f6;
-    color: #64748b;
-    font-size: 15px;
-}
-
-.tabs button.active {
-    background: #243b64;
-    color: white;
-}
-
-.options {
-    display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
-    align-items: center;
-    padding: 15px 0;
-}
-
-.options label {
-    cursor: pointer;
-    font-size: 14px;
-}
-
-input[type="checkbox"] {
-    accent-color: #243b64;
-    width: 17px;
-    height: 17px;
-    vertical-align: middle;
-    cursor: pointer;
-}
-
-input[type="search"],
-textarea {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #dce2e9;
-    border-radius: 7px;
-    font-family: inherit;
-    font-size: 14px;
-}
-
-textarea {
-    min-height: 180px;
-    resize: vertical;
-}
-
-.search {
-    margin-bottom: 15px;
-}
-
-.table-wrap {
-    overflow-x: auto;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    table-layout: fixed;
-}
-
-th {
-    background: #f1f5f9;
-    color: #243b64;
-    padding: 15px 10px;
-    font-size: 13px;
-    text-align: left;
-}
-
-td {
-    padding: 13px 10px;
-    border-bottom: 1px solid #e8edf2;
-    font-size: 15px;
-    overflow-wrap: anywhere;
-}
-
-th:first-child,
-td:first-child {
-    width: 45px;
-    text-align: center;
-}
-
-th:nth-child(2),
-td:nth-child(2) {
-    width: 45px;
-    text-align: center;
-    color: #94a3b8;
-}
-
-th:nth-child(3) {
-    width: 35%;
-}
-
-.word-cell {
-    color: #243b64;
-    font-weight: bold;
-}
-
-.cell-button {
-    width: 100%;
-    min-height: 36px;
-    background: transparent;
-    color: inherit;
-    text-align: left;
-    padding: 8px;
-    font-size: inherit;
-    font-weight: inherit;
-    overflow-wrap: anywhere;
-}
-
-.cell-button.concealed {
-    background: #edf1f6;
-    color: #94a3b8;
-    font-weight: normal;
-    text-align: center;
-    font-size: 12px;
-}
-
-tr:hover td {
-    background: #fafbfc;
-}
-
-.bottom-actions {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-top: 20px;
-}
-
-.move-button {
-    flex: 1;
-}
-
-.empty {
-    padding: 50px 15px;
-    text-align: center;
-    color: #94a3b8;
-}
-
-.paste-panel {
-    background: #f7f8fa;
-    border: 1px solid #e2e8f0;
-    border-radius: 10px;
-    padding: 20px;
-    margin-bottom: 20px;
-}
-
-.paste-panel p {
-    color: #64748b;
-    font-size: 13px;
-    line-height: 1.7;
-}
-
-.footer {
-    color: #94a3b8;
-    text-align: center;
-    font-size: 12px;
-    padding: 25px;
-}
-
-@media (max-width: 600px) {
-
-    header {
-        padding: 22px;
-    }
-
-    header h1 {
-        font-size: 20px;
-    }
-
-    .stat {
-        padding: 15px;
-    }
-
-    .stat span {
-        font-size: 11px;
-    }
-
-    .stat strong {
-        font-size: 24px;
-    }
-
-    .panel {
-        padding: 12px;
-    }
-
-    td {
-        font-size: 13px;
-        padding: 10px 4px;
-    }
-
-    th:first-child,
-    td:first-child,
-    th:nth-child(2),
-    td:nth-child(2) {
-        width: 30px;
-    }
-}
-
-</style>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>My English Journey</title>
+
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icon.svg">
+
+    <meta name="theme-color" content="#243b64">
+
+    <meta name="apple-mobile-web-app-capable"
+          content="yes">
+
+    <meta name="apple-mobile-web-app-title"
+          content="My English">
+
+    <meta name="apple-mobile-web-app-status-bar-style"
+          content="default">
+
+    <style>
+
+        :root {
+            --navy: #243b64;
+            --background: #f7f8fa;
+            --border: #e2e8f0;
+            --gray: #64748b;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--navy);
+            font-family: -apple-system,
+                         BlinkMacSystemFont,
+                         "Malgun Gothic",
+                         sans-serif;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            padding: 24px 16px 50px;
+        }
+
+        h1 {
+            font-size: 25px;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        h2 {
+            font-size: 19px;
+            margin-top: 0;
+        }
+
+        .subtitle {
+            color: var(--gray);
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .stat {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 15px 8px;
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--gray);
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: bold;
+            margin-top: 7px;
+        }
+
+        .progress {
+            background: #e2e8f0;
+            height: 8px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 18px;
+        }
+
+        #progressBar {
+            background: var(--navy);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        #progressText {
+            text-align: right;
+            font-size: 12px;
+            color: var(--gray);
+            margin-top: 7px;
+        }
+
+        button, select, input, textarea {
+            font-family: inherit;
+            font-size: 16px;
+        }
+
+        button {
+            border: none;
+            border-radius: 8px;
+            padding: 12px 14px;
+            cursor: pointer;
+            min-height: 44px;
+        }
+
+        button:disabled {
+            opacity: 0.45;
+            cursor: default;
+        }
+
+        .primary {
+            background: var(--navy);
+            color: white;
+        }
+
+        .secondary {
+            background: #e8edf5;
+            color: var(--navy);
+        }
+
+        .danger {
+            background: #fff0f0;
+            color: #b91c1c;
+        }
+
+        .full {
+            width: 100%;
+        }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 20px 0;
+        }
+
+        .toolbar button {
+            flex: 1;
+            font-size: 13px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .tab {
+            flex: 1;
+            background: #e8edf5;
+            color: var(--navy);
+            font-size: 14px;
+        }
+
+        .tab.active {
+            background: var(--navy);
+            color: white;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 15px;
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+        }
+
+        input[type="checkbox"] {
+            width: 19px;
+            height: 19px;
+            accent-color: var(--navy);
+            vertical-align: middle;
+        }
+
+        .search {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-top: 14px;
+        }
+
+        .small-button {
+            font-size: 12px;
+            padding: 8px 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+
+        th {
+            background: #edf1f6;
+            font-size: 13px;
+            padding: 12px 5px;
+        }
+
+        td {
+            border-bottom: 1px solid var(--border);
+            padding: 12px 5px;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .check-col {
+            width: 35px;
+            text-align: center;
+        }
+
+        .number-col {
+            width: 35px;
+            text-align: center;
+            color: var(--gray);
+        }
+
+        .english-col {
+            width: 39%;
+        }
+
+        .word-cell {
+            width: 100%;
+            min-height: 40px;
+            padding: 8px 5px;
+            background: transparent;
+            color: var(--navy);
+            text-align: left;
+            overflow-wrap: anywhere;
+            font-size: 14px;
+        }
+
+        .english-word {
+            font-weight: bold;
+        }
+
+        .hidden-word {
+            background: #edf1f6;
+            color: #94a3b8;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 11px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .actions button {
+            flex: 1;
+            font-size: 13px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px 10px;
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        textarea {
+            width: 100%;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px;
+            resize: vertical;
+            line-height: 1.7;
+        }
+
+        select {
+            width: 100%;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px;
+            background: white;
+            color: var(--navy);
+            margin-top: 7px;
+        }
+
+        .field {
+            margin-bottom: 15px;
+        }
+
+        .field label {
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .description {
+            color: var(--gray);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .part7-panel {
+            border: 1px solid #b7c5dc;
+            margin-top: 20px;
+        }
+
+        .selected-words {
+            background: #edf1f6;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            line-height: 1.8;
+            margin-bottom: 18px;
+            overflow-wrap: anywhere;
+        }
+
+        .ai-buttons {
+            display: grid;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .prompt-area {
+            margin-top: 15px;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 11px;
+            color: #94a3b8;
+            margin-top: 30px;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 480px) {
+
+            .container {
+                padding: 20px 10px 40px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+
+            .panel {
+                padding: 12px;
+            }
+
+            .stat-label {
+                font-size: 11px;
+            }
+
+            .stat-number {
+                font-size: 24px;
+            }
+
+            .number-col {
+                width: 25px;
+            }
+
+            .check-col {
+                width: 30px;
+            }
+
+        }
+
+    </style>
 </head>
 
 <body>
 
-<header>
-    <h1>MY ENGLISH JOURNEY</h1>
-    <p>One word at a time, every day.</p>
-</header>
+<div class="container">
 
-<main class="container">
+    <h1>MY ENGLISH JOURNEY</h1>
+
+    <div class="subtitle">
+        One word at a time, every day.
+    </div>
 
     <!-- 학습 현황 -->
 
     <div class="stats">
 
         <div class="stat">
-            <span>전체 단어</span>
-            <strong id="totalCount">0</strong>
+            <div class="stat-label">전체 단어</div>
+            <div class="stat-number" id="totalCount">0</div>
         </div>
 
         <div class="stat">
-            <span>암기할 단어</span>
-            <strong id="studyCount">0</strong>
+            <div class="stat-label">암기할 단어</div>
+            <div class="stat-number" id="studyCount">0</div>
         </div>
 
         <div class="stat">
-            <span>암기 완료</span>
-            <strong id="masteredCount">0</strong>
+            <div class="stat-label">암기 완료</div>
+            <div class="stat-number" id="masteredCount">0</div>
         </div>
 
     </div>
 
     <div class="progress">
-        <div class="progress-bar" id="progressBar"></div>
+        <div id="progressBar"></div>
     </div>
 
-    <p class="progress-text" id="progressText">
-        전체 암기율 0%
-    </p>
+    <div id="progressText">전체 암기율 0%</div>
 
-    <section class="panel">
+    <!-- 단어 업로드 -->
 
-        <!-- 단어 업로드 -->
+    <div class="toolbar">
 
-        <div class="toolbar">
+        <button class="primary"
+                onclick="document.getElementById('fileInput').click()">
+            ＋ 단어 업로드
+        </button>
 
-            <button onclick="document.getElementById('fileInput').click()">
-                + 단어 파일 업로드
-            </button>
+        <button class="secondary" onclick="togglePaste()">
+            엑셀 붙여넣기
+        </button>
 
-            <button class="secondary" onclick="togglePaste()">
-                엑셀 붙여넣기
-            </button>
+        <button class="secondary" onclick="exportWords()">
+            단어장 백업
+        </button>
 
-            <button class="secondary" onclick="exportWords()">
-                단어장 백업
-            </button>
+        <input type="file"
+               id="fileInput"
+               accept=".csv,.tsv,.txt"
+               onchange="uploadFile(event)"
+               hidden>
 
-            <input type="file"
-                   id="fileInput"
-                   accept=".csv,.tsv,.txt"
-                   onchange="uploadFile(event)"
-                   hidden>
+    </div>
 
-        </div>
+    <div class="panel" id="pastePanel" hidden>
 
-        <!-- 엑셀 붙여넣기 -->
+        <h2>엑셀 단어 붙여넣기</h2>
 
-        <div class="paste-panel"
-             id="pastePanel"
-             hidden>
+        <p class="description">
+            영어와 뜻이 있는 두 열을 복사해서
+            아래에 붙여넣어 주세요.
+        </p>
 
-            <h3>엑셀 단어 붙여넣기</h3>
+        <textarea id="pasteText"
+                  rows="6"
+                  placeholder="determine    결정하다"></textarea>
 
-            <p>
-                엑셀에서 영어와 뜻이 있는 두 열을 복사한 후
-                아래에 붙여 넣어 주세요.
-            </p>
+        <button class="primary full"
+                onclick="importPastedWords()">
+            단어 등록
+        </button>
 
-            <textarea id="pasteText"
-                placeholder="determine&#9;결정하다, 알아내다&#10;release&#9;출시하다, 공개하다"></textarea>
+    </div>
 
-            <div class="bottom-actions">
+    <!-- 단어장 구분 -->
 
-                <button onclick="importPastedWords()">
-                    단어 등록
-                </button>
+    <div class="tabs">
 
-                <button class="secondary"
-                        onclick="togglePaste()">
-                    닫기
-                </button>
+        <button id="studyTab"
+                class="tab active"
+                onclick="changeTab('study')">
+            암기할 단어장
+        </button>
 
-            </div>
+        <button id="masteredTab"
+                class="tab"
+                onclick="changeTab('mastered')">
+            외운 단어장
+        </button>
 
-        </div>
+    </div>
 
-        <!-- 단어장 구분 -->
+    <!-- 암기 옵션 -->
 
-        <div class="tabs">
-
-            <button id="studyTab"
-                    class="active"
-                    onclick="changeTab('study')">
-                암기할 단어장
-            </button>
-
-            <button id="masteredTab"
-                    onclick="changeTab('mastered')">
-                외운 단어장
-            </button>
-
-        </div>
-
-        <!-- 숨기기 설정 -->
+    <div class="panel">
 
         <div class="options">
 
@@ -493,835 +521,1399 @@ tr:hover td {
                 뜻 숨기기
             </label>
 
-            <button class="secondary"
+            <button class="secondary small-button"
                     onclick="shuffleWords()">
                 순서 섞기
             </button>
 
-            <button class="secondary"
+            <button class="secondary small-button"
                     onclick="showAll()">
                 모두 보기
             </button>
 
         </div>
 
-        <!-- 검색 -->
-
         <input type="search"
                class="search"
                id="searchInput"
-               placeholder="영어 단어 또는 뜻 검색"
+               placeholder="영어 또는 뜻 검색"
                oninput="searchWords()">
 
-        <!-- 단어 목록 -->
-
-        <div class="table-wrap">
-
-            <table>
-
-                <thead>
-                    <tr>
-                        <th>
-                            <input type="checkbox"
-                                   id="selectAll"
-                                   aria-label="표시된 단어 전체 선택"
-                                   onchange="selectAllWords(this.checked)">
-                        </th>
-                        <th>No.</th>
-                        <th>English</th>
-                        <th>Meaning</th>
-                    </tr>
-                </thead>
-
-                <tbody id="wordList"></tbody>
-
-            </table>
-
-        </div>
-
-        <div id="emptyMessage" class="empty">
-            학습할 단어를 업로드해 주세요.
-        </div>
-
-        <!-- 선택 단어 이동 -->
-
-        <div class="bottom-actions">
-
-            <button id="moveButton"
-                    class="move-button"
-                    onclick="moveSelectedWords()"
-                    disabled>
-                외운 단어장으로 이동 (0)
-            </button>
-
-            <button id="deleteButton"
-                    class="danger"
-                    onclick="deleteSelectedWords()"
-                    disabled>
-                선택 삭제
-            </button>
-
-        </div>
-
-    </section>
-
-    <div class="footer">
-        MY ENGLISH JOURNEY · My Vocabulary Notebook
     </div>
 
-</main>
+    <!-- 단어 목록 -->
+
+    <div class="panel">
+
+        <table>
+
+            <thead>
+                <tr>
+
+                    <th class="check-col">
+                        <input type="checkbox"
+                               id="selectAll"
+                               aria-label="전체 선택"
+                               onchange="selectAllWords(this.checked)">
+                    </th>
+
+                    <th class="number-col">No.</th>
+
+                    <th class="english-col">English</th>
+
+                    <th>Meaning</th>
+
+                </tr>
+            </thead>
+
+            <tbody id="wordList"></tbody>
+
+        </table>
+
+        <div id="emptyMessage" class="empty">
+            등록된 단어가 없습니다.
+        </div>
+
+        <div class="actions">
+
+            <button class="primary"
+                    id="moveButton"
+                    onclick="moveSelectedWords()">
+                암기 완료 (0)
+            </button>
+
+            <button class="danger"
+                    id="deleteButton"
+                    onclick="deleteSelectedWords()">
+                선택 삭제 (0)
+            </button>
+
+        </div>
+
+        <button class="secondary full"
+                id="part7JumpButton"
+                style="margin-top:10px"
+                onclick="openPart7()">
+
+            ✦ Part 7 학습하기 (0)
+
+        </button>
+
+    </div>
+
+    <!-- PART 7 신규 기능 -->
+
+    <div class="panel part7-panel" id="part7Panel">
+
+        <h2>✦ TOEIC PART 7</h2>
+
+        <p class="description">
+            선택한 단어로 토익 독해 지문을 만들어
+            문장 속에서 단어를 학습해 보세요.
+        </p>
+
+        <div class="selected-words"
+             id="selectedWordsPreview">
+            선택한 단어가 없습니다.
+        </div>
+
+        <div class="field">
+
+            <label for="difficulty">토익 난이도</label>
+
+            <select id="difficulty"
+                    onchange="clearPrompt()">
+
+                <option value="500">500점 · 기초</option>
+
+                <option value="700" selected>
+                    700점 · 중급
+                </option>
+
+                <option value="900">900점 · 고급</option>
+
+            </select>
+
+        </div>
+
+        <div class="field">
+
+            <label for="passageType">지문 유형</label>
+
+            <select id="passageType"
+                    onchange="clearPrompt()">
+
+                <option value="랜덤">랜덤</option>
+                <option value="이메일">이메일</option>
+                <option value="공지문">공지문</option>
+                <option value="광고문">광고문</option>
+                <option value="기사">기사</option>
+                <option value="비즈니스 편지">
+                    비즈니스 편지
+                </option>
+                <option value="안내문">안내문</option>
+
+            </select>
+
+        </div>
+
+        <div class="field">
+
+            <label for="passageLength">지문 길이</label>
+
+            <select id="passageLength"
+                    onchange="clearPrompt()">
+
+                <option value="60~100">
+                    짧게 · 60~100단어
+                </option>
+
+                <option value="120~180" selected>
+                    보통 · 120~180단어
+                </option>
+
+                <option value="200~300">
+                    길게 · 200~300단어
+                </option>
+
+            </select>
+
+        </div>
+
+        <div class="options">
+
+            <label>
+                <input type="checkbox"
+                       id="includeQuestions"
+                       onchange="clearPrompt()">
+                독해 문제 3개 추가
+            </label>
+
+            <label>
+                <input type="checkbox"
+                       id="includeGrammar"
+                       onchange="clearPrompt()">
+                주요 문법 설명 추가
+            </label>
+
+        </div>
+
+        <div class="ai-buttons">
+
+            <button class="primary full"
+                    id="generateButton"
+                    onclick="generatePart7Prompt()">
+
+                ✦ Part 7 프롬프트 만들기
+
+            </button>
+
+        </div>
+
+        <div class="prompt-area"
+             id="promptArea"
+             hidden>
+
+            <p class="description">
+                아래 내용을 복사한 후 ChatGPT에
+                붙여넣으면 지문과 해석이 생성됩니다.
+            </p>
+
+            <textarea id="generatedPrompt"
+                      rows="12"
+                      readonly></textarea>
+
+            <div class="ai-buttons">
+
+                <button class="primary full"
+                        onclick="copyPrompt()">
+                    프롬프트 복사
+                </button>
+
+                <button class="secondary full"
+                        onclick="openChatGPT()">
+                    ChatGPT 열기 ↗
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+        MY ENGLISH JOURNEY · VERSION 2.0
+    </div>
+
+</div>
 
 <script>
 
-/* 데이터 저장 */
+    // 기존 단어장 저장소 유지
 
-const STORAGE_KEY = "simpleVocabularyNotebookV1";
+    const STORAGE_KEY = "simpleVocabularyNotebookV1";
 
-let words = [];
-let currentTab = "study";
-let selected = new Set();
-let revealed = new Set();
+    let words = [];
+    let currentTab = "study";
+    let selected = new Set();
+    let revealed = new Set();
 
-function createId() {
-    return Date.now().toString(36) +
-        Math.random().toString(36).slice(2);
-}
 
-function loadWords() {
+    // 단어 ID 생성
 
-    try {
+    function createId() {
 
-        const data = JSON.parse(
-            localStorage.getItem(STORAGE_KEY) || "[]"
-        );
+        return Date.now().toString(36) +
+               Math.random().toString(36).slice(2);
 
-        if (!Array.isArray(data)) {
-            throw new Error("Invalid data");
+    }
+
+
+    // 저장된 단어 불러오기
+
+    function loadWords() {
+
+        try {
+
+            const data = JSON.parse(
+                localStorage.getItem(STORAGE_KEY) || "[]"
+            );
+
+            words = Array.isArray(data)
+                ? data.filter(word =>
+                    word &&
+                    typeof word.english === "string" &&
+                    typeof word.meaning === "string"
+                ).map(word => ({
+                    id: word.id || createId(),
+                    english: word.english,
+                    meaning: word.meaning,
+                    mastered: Boolean(word.mastered)
+                }))
+                : [];
+
+        } catch (error) {
+
+            alert("저장된 단어를 불러오지 못했습니다.");
+            words = [];
+
         }
 
-        words = data.filter(w =>
-            w &&
-            typeof w.english === "string" &&
-            typeof w.meaning === "string"
-        );
+    }
 
-    } catch (error) {
 
-        alert("저장된 단어를 불러오지 못했습니다.");
+    // 단어 자동 저장
+
+    function saveWords(nextWords) {
+
+        try {
+
+            localStorage.setItem(
+                STORAGE_KEY,
+                JSON.stringify(nextWords)
+            );
+
+            words = nextWords;
+
+            return true;
+
+        } catch (error) {
+
+            alert("저장에 실패했습니다. 저장 공간을 확인해 주세요.");
+
+            return false;
+
+        }
 
     }
-}
 
-function saveWords(nextWords) {
 
-    try {
+    // 안전한 문자 표시
 
-        localStorage.setItem(
-            STORAGE_KEY,
-            JSON.stringify(nextWords)
-        );
+    function escapeHTML(value) {
 
-        words = nextWords;
-        return true;
-
-    } catch (error) {
-
-        alert("저장하지 못했습니다. 브라우저 설정을 확인해 주세요.");
-        return false;
+        return String(value)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
 
     }
-}
 
-/* 안전한 텍스트 출력 */
 
-function safe(value) {
+    // CSV 및 엑셀 데이터 읽기
 
-    return String(value ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
+    function parseRows(text) {
 
-}
+        text = text.replace(/^\uFEFF/, "");
 
-/* CSV 및 엑셀 복사 데이터 읽기 */
+        const firstLine = text.split(/\r?\n/)[0];
 
-function parseRows(text) {
+        const delimiter = firstLine.includes("\t")
+            ? "\t"
+            : ",";
 
-    text = text.replace(/^\uFEFF/, "");
+        const rows = [];
 
-    const firstLine = text.split(/\r?\n/)[0];
+        let row = [];
+        let cell = "";
+        let inQuotes = false;
 
-    const delimiter = firstLine.includes("\t")
-        ? "\t"
-        : ",";
+        for (let i = 0; i < text.length; i++) {
 
-    const rows = [];
+            const char = text[i];
 
-    let row = [];
-    let cell = "";
-    let quoted = false;
+            if (char === '"') {
 
-    for (let i = 0; i < text.length; i++) {
+                if (inQuotes && text[i + 1] === '"') {
 
-        const ch = text[i];
+                    cell += '"';
+                    i++;
 
-        if (ch === '"') {
+                } else {
 
-            if (quoted && text[i + 1] === '"') {
-                cell += '"';
-                i++;
-            } else if (quoted || cell === "") {
-                quoted = !quoted;
+                    inQuotes = !inQuotes;
+
+                }
+
+            } else if (
+                char === delimiter && !inQuotes
+            ) {
+
+                row.push(cell.trim());
+                cell = "";
+
+            } else if (
+                (char === "\n" || char === "\r") &&
+                !inQuotes
+            ) {
+
+                row.push(cell.trim());
+
+                if (row.some(value => value !== "")) {
+                    rows.push(row);
+                }
+
+                row = [];
+                cell = "";
+
+                if (
+                    char === "\r" &&
+                    text[i + 1] === "\n"
+                ) {
+                    i++;
+                }
+
             } else {
-                cell += ch;
+
+                cell += char;
+
             }
 
-        } else if (ch === delimiter && !quoted) {
+        }
 
-            row.push(cell.trim());
-            cell = "";
+        if (inQuotes) {
 
-        } else if (
-            (ch === "\n" || ch === "\r") && !quoted
-        ) {
+            throw new Error("CSV 따옴표 형식이 올바르지 않습니다.");
 
-            if (ch === "\r" && text[i + 1] === "\n") {
-                i++;
-            }
+        }
 
-            row.push(cell.trim());
+        row.push(cell.trim());
+
+        if (row.some(value => value !== "")) {
             rows.push(row);
-
-            row = [];
-            cell = "";
-
-        } else {
-
-            cell += ch;
-
-        }
-    }
-
-    if (quoted) {
-        throw new Error("잘못된 따옴표 형식");
-    }
-
-    row.push(cell.trim());
-    rows.push(row);
-
-    return rows.filter(r =>
-        r.some(value => value !== "")
-    );
-}
-
-/* 단어 등록 */
-
-function importText(text) {
-
-    let rows;
-
-    try {
-        rows = parseRows(text);
-    } catch (error) {
-        alert("파일 형식을 확인해 주세요.");
-        return false;
-    }
-
-    const nextWords = [...words];
-
-    let added = 0;
-    let duplicate = 0;
-    let skipped = 0;
-
-    rows.forEach((row, index) => {
-
-        const english = (row[0] || "").trim();
-        const meaning = (row[1] || "").trim();
-
-        const status = (row[2] || "").trim();
-
-        // 첫 번째 행이 제목이면 제외
-
-        if (
-            index === 0 &&
-            ["english", "word", "영어", "영어 단어", "단어"]
-                .includes(english.toLowerCase()) &&
-            ["meaning", "뜻", "한글 뜻", "의미"]
-                .includes(meaning.toLowerCase())
-        ) {
-            return;
         }
 
-        if (!english || !meaning) {
-            skipped++;
-            return;
+        return rows;
+
+    }
+
+
+    // 단어 등록
+
+    function importText(text) {
+
+        let rows;
+
+        try {
+
+            rows = parseRows(text);
+
+        } catch (error) {
+
+            alert(error.message);
+            return false;
+
         }
 
-        const exists = nextWords.some(w =>
-            w.english.toLowerCase() ===
-                english.toLowerCase() &&
-            w.meaning === meaning
+        const nextWords = [...words];
+
+        const existing = new Set(
+            words.map(word =>
+                JSON.stringify([
+                    word.english.toLowerCase(),
+                    word.meaning
+                ])
+            )
         );
 
-        if (exists) {
-            duplicate++;
-            return;
-        }
+        let added = 0;
+        let duplicates = 0;
 
-        nextWords.push({
+        rows.forEach((row, index) => {
 
-            id: createId(),
-            english: english,
-            meaning: meaning,
-            mastered: status === "암기 완료"
+            const english = (row[0] || "").trim();
+            const meaning = (row[1] || "").trim();
+
+            if (!english || !meaning) return;
+
+            const headers = [
+                "english", "word", "영어",
+                "영어 단어", "단어"
+            ];
+
+            const meaningHeaders = [
+                "meaning", "뜻", "한글 뜻", "의미"
+            ];
+
+            if (
+                index === 0 &&
+                headers.includes(english.toLowerCase()) &&
+                meaningHeaders.includes(meaning.toLowerCase())
+            ) return;
+
+            const key = JSON.stringify([
+                english.toLowerCase(),
+                meaning
+            ]);
+
+            if (existing.has(key)) {
+
+                duplicates++;
+                return;
+
+            }
+
+            nextWords.push({
+
+                id: createId(),
+                english: english,
+                meaning: meaning,
+                mastered: row[2] === "암기 완료"
+
+            });
+
+            existing.add(key);
+            added++;
 
         });
 
-        added++;
+        if (!added && !duplicates) {
 
-    });
+            alert("등록할 단어가 없습니다. 영어와 뜻을 확인해 주세요.");
 
-    if (added === 0) {
+            return false;
+
+        }
+
+        if (!saveWords(nextWords)) return false;
+
+        document.getElementById("searchInput").value = "";
+
+        changeTab("study");
 
         alert(
-            "새로 등록할 단어가 없습니다.\n" +
-            "중복: " + duplicate + "개\n" +
-            "형식 오류: " + skipped + "개"
+            added + "개 단어 등록 완료!\n" +
+            duplicates + "개 중복 제외"
         );
 
-        return false;
+        return true;
 
     }
 
-    if (!saveWords(nextWords)) return false;
 
-    selected.clear();
-    revealed.clear();
+    // 파일 업로드
 
-    document.getElementById("searchInput").value = "";
+    async function uploadFile(event) {
 
-    changeTab("study");
+        const file = event.target.files[0];
 
-    alert(
-        added + "개 단어를 등록했습니다.\n" +
-        "중복 제외: " + duplicate + "개\n" +
-        "형식 오류 제외: " + skipped + "개"
-    );
+        if (!file) return;
 
-    return true;
-}
+        try {
 
-/* 파일 업로드 */
+            const text = await file.text();
 
-async function uploadFile(event) {
+            if (text.includes("\uFFFD")) {
 
-    const file = event.target.files[0];
+                alert("CSV UTF-8 형식으로 저장해 주세요.");
+                return;
 
-    if (!file) return;
+            }
 
-    try {
+            importText(text);
 
-        const text = await file.text();
+        } catch (error) {
 
-        if (text.includes("\uFFFD")) {
+            alert("파일을 읽지 못했습니다.");
+
+        } finally {
+
+            event.target.value = "";
+
+        }
+
+    }
+
+
+    function togglePaste() {
+
+        const panel = document.getElementById("pastePanel");
+
+        panel.hidden = !panel.hidden;
+
+    }
+
+
+    function importPastedWords() {
+
+        const input = document.getElementById("pasteText");
+
+        if (!input.value.trim()) {
+
+            alert("단어를 붙여넣어 주세요.");
+            return;
+
+        }
+
+        if (importText(input.value)) {
+
+            input.value = "";
+
+            document.getElementById("pastePanel").hidden = true;
+
+        }
+
+    }
+
+
+    // 단어장 전환
+
+    function changeTab(tab) {
+
+        currentTab = tab;
+
+        selected.clear();
+        revealed.clear();
+
+        document.getElementById("studyTab")
+            .classList.toggle("active", tab === "study");
+
+        document.getElementById("masteredTab")
+            .classList.toggle("active", tab === "mastered");
+
+        render();
+
+    }
+
+
+    // 현재 화면에 표시할 단어
+
+    function getVisibleWords() {
+
+        const keyword = document
+            .getElementById("searchInput")
+            .value.trim().toLowerCase();
+
+        return words.filter(word => {
+
+            const correctTab = currentTab === "mastered"
+                ? word.mastered
+                : !word.mastered;
+
+            const match =
+                word.english.toLowerCase().includes(keyword) ||
+                word.meaning.toLowerCase().includes(keyword);
+
+            return correctTab && match;
+
+        });
+
+    }
+
+
+    // 단어 숨기기 및 보이기
+
+    function resetRevealed() {
+
+        revealed.clear();
+        render();
+
+    }
+
+
+    function toggleCell(index, field) {
+
+        const word = getVisibleWords()[index];
+
+        if (!word) return;
+
+        const key = word.id + "-" + field;
+
+        if (revealed.has(key)) {
+
+            revealed.delete(key);
+
+        } else {
+
+            revealed.add(key);
+
+        }
+
+        render();
+
+    }
+
+
+    function showAll() {
+
+        document.getElementById("hideEnglish").checked = false;
+
+        document.getElementById("hideMeaning").checked = false;
+
+        revealed.clear();
+
+        render();
+
+    }
+
+
+    // 화면 표시
+
+    function render() {
+
+        const visible = getVisibleWords();
+
+        const hideEnglish = document
+            .getElementById("hideEnglish").checked;
+
+        const hideMeaning = document
+            .getElementById("hideMeaning").checked;
+
+        const list = document.getElementById("wordList");
+
+        list.innerHTML = visible.map((word, index) => {
+
+            const englishHidden =
+                hideEnglish !==
+                revealed.has(word.id + "-english");
+
+            const meaningHidden =
+                hideMeaning !==
+                revealed.has(word.id + "-meaning");
+
+            return `
+                <tr>
+
+                    <td class="check-col">
+
+                        <input type="checkbox"
+                               aria-label="단어 선택"
+                               ${selected.has(word.id)
+                                   ? "checked" : ""}
+                               onchange="selectWord(
+                                   ${index}, this.checked
+                               )">
+
+                    </td>
+
+                    <td class="number-col">
+                        ${index + 1}
+                    </td>
+
+                    <td>
+
+                        <button
+                            class="word-cell english-word
+                            ${englishHidden
+                                ? "hidden-word" : ""}"
+                            onclick="toggleCell(
+                                ${index}, 'english'
+                            )">
+
+                            ${englishHidden
+                                ? "터치하여 보기"
+                                : escapeHTML(word.english)}
+
+                        </button>
+
+                    </td>
+
+                    <td>
+
+                        <button
+                            class="word-cell
+                            ${meaningHidden
+                                ? "hidden-word" : ""}"
+                            onclick="toggleCell(
+                                ${index}, 'meaning'
+                            )">
+
+                            ${meaningHidden
+                                ? "터치하여 보기"
+                                : escapeHTML(word.meaning)}
+
+                        </button>
+
+                    </td>
+
+                </tr>
+            `;
+
+        }).join("");
+
+        const empty = document.getElementById("emptyMessage");
+
+        empty.hidden = visible.length > 0;
+
+        empty.textContent = "표시할 단어가 없습니다.";
+
+        updateStats();
+        updateSelection();
+
+    }
+
+
+    // 단어 선택
+
+    function selectWord(index, checked) {
+
+        const word = getVisibleWords()[index];
+
+        if (!word) return;
+
+        if (checked) {
+
+            selected.add(word.id);
+
+        } else {
+
+            selected.delete(word.id);
+
+        }
+
+        updateSelection();
+
+    }
+
+
+    function selectAllWords(checked) {
+
+        getVisibleWords().forEach(word => {
+
+            if (checked) {
+
+                selected.add(word.id);
+
+            } else {
+
+                selected.delete(word.id);
+
+            }
+
+        });
+
+        render();
+
+    }
+
+
+    function getSelectedWords() {
+
+        return getVisibleWords().filter(
+            word => selected.has(word.id)
+        );
+
+    }
+
+
+    function updateSelection() {
+
+        const visible = getVisibleWords();
+
+        const chosen = getSelectedWords();
+
+        const count = chosen.length;
+
+        const selectAll = document.getElementById("selectAll");
+
+        selectAll.checked =
+            visible.length > 0 &&
+            count === visible.length;
+
+        selectAll.indeterminate =
+            count > 0 && count < visible.length;
+
+        selectAll.disabled = visible.length === 0;
+
+        const moveButton = document.getElementById("moveButton");
+
+        moveButton.textContent =
+            (currentTab === "study"
+                ? "암기 완료"
+                : "다시 암기") +
+            " (" + count + ")";
+
+        moveButton.disabled = count === 0;
+
+        const deleteButton = document.getElementById("deleteButton");
+
+        deleteButton.textContent =
+            "선택 삭제 (" + count + ")";
+
+        deleteButton.disabled = count === 0;
+
+        const part7Button = document
+            .getElementById("part7JumpButton");
+
+        part7Button.textContent =
+            "✦ Part 7 학습하기 (" + count + ")";
+
+        part7Button.disabled = count === 0;
+
+        updatePart7Preview();
+
+    }
+
+
+    // 암기 완료 단어 이동
+
+    function moveSelectedWords() {
+
+        const ids = new Set(
+            getSelectedWords().map(word => word.id)
+        );
+
+        if (!ids.size) return;
+
+        const nextWords = words.map(word =>
+
+            ids.has(word.id)
+
+                ? {
+                    ...word,
+                    mastered: currentTab === "study"
+                }
+
+                : word
+
+        );
+
+        if (!saveWords(nextWords)) return;
+
+        selected.clear();
+        revealed.clear();
+
+        render();
+
+    }
+
+
+    // 단어 삭제
+
+    function deleteSelectedWords() {
+
+        const ids = new Set(
+            getSelectedWords().map(word => word.id)
+        );
+
+        if (!ids.size) return;
+
+        if (!confirm(ids.size + "개 단어를 삭제할까요?")) {
+
+            return;
+
+        }
+
+        const nextWords = words.filter(
+            word => !ids.has(word.id)
+        );
+
+        if (!saveWords(nextWords)) return;
+
+        selected.clear();
+        revealed.clear();
+
+        render();
+
+    }
+
+
+    // 검색
+
+    function searchWords() {
+
+        selected.clear();
+        revealed.clear();
+
+        render();
+
+    }
+
+
+    // 순서 섞기
+
+    function shuffleWords() {
+
+        const shuffled = [...words];
+
+        for (let i = shuffled.length - 1; i > 0; i--) {
+
+            const j = Math.floor(
+                Math.random() * (i + 1)
+            );
+
+            [shuffled[i], shuffled[j]] =
+                [shuffled[j], shuffled[i]];
+
+        }
+
+        if (saveWords(shuffled)) {
+
+            revealed.clear();
+            render();
+
+        }
+
+    }
+
+
+    // 학습 현황
+
+    function updateStats() {
+
+        const total = words.length;
+
+        const mastered = words.filter(
+            word => word.mastered
+        ).length;
+
+        const study = total - mastered;
+
+        const percent = total
+            ? Math.round(mastered / total * 100)
+            : 0;
+
+        document.getElementById("totalCount")
+            .textContent = total;
+
+        document.getElementById("studyCount")
+            .textContent = study;
+
+        document.getElementById("masteredCount")
+            .textContent = mastered;
+
+        document.getElementById("progressBar")
+            .style.width = percent + "%";
+
+        document.getElementById("progressText")
+            .textContent = "전체 암기율 " + percent + "%";
+
+    }
+
+
+    // CSV 백업
+
+    function csvCell(value) {
+
+        let text = String(value);
+
+        if (/^[=+\-@\t\r\n]/.test(text)) {
+
+            text = "'" + text;
+
+        }
+
+        return '"' + text.replace(/"/g, '""') + '"';
+
+    }
+
+
+    function exportWords() {
+
+        if (!words.length) {
+
+            alert("백업할 단어가 없습니다.");
+            return;
+
+        }
+
+        const rows = [
+            ["English", "Meaning", "Status"],
+
+            ...words.map(word => [
+
+                word.english,
+                word.meaning,
+                word.mastered ? "암기 완료" : "암기 중"
+
+            ])
+        ];
+
+        const csv = rows.map(
+            row => row.map(csvCell).join(",")
+        ).join("\r\n");
+
+        const blob = new Blob(
+
+            ["\uFEFF" + csv],
+
+            { type: "text/csv;charset=utf-8;" }
+
+        );
+
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+
+        link.href = url;
+
+        link.download =
+            "My-Vocabulary-" +
+            new Date().toISOString().slice(0, 10) +
+            ".csv";
+
+        document.body.appendChild(link);
+
+        link.click();
+
+        link.remove();
+
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+    }
+
+
+    // =====================================
+    // 신규 기능 : TOEIC PART 7
+    // =====================================
+
+
+    // 기존 프롬프트 초기화
+
+    function clearPrompt() {
+
+        document.getElementById("generatedPrompt").value = "";
+
+        document.getElementById("promptArea").hidden = true;
+
+    }
+
+
+    // 선택한 단어 표시
+
+    function updatePart7Preview() {
+
+        const chosen = getSelectedWords();
+
+        const preview = document
+            .getElementById("selectedWordsPreview");
+
+        if (!chosen.length) {
+
+            preview.textContent =
+                "선택한 단어가 없습니다.";
+
+        } else {
+
+            preview.textContent =
+                chosen.length + "개 선택 : " +
+                chosen.map(word => word.english).join(", ");
+
+        }
+
+        document.getElementById("generateButton")
+            .disabled = chosen.length === 0;
+
+        clearPrompt();
+
+    }
+
+
+    // Part 7 영역으로 이동
+
+    function openPart7() {
+
+        if (!getSelectedWords().length) {
+
+            alert("학습할 단어를 먼저 선택해 주세요.");
+            return;
+
+        }
+
+        document.getElementById("part7Panel")
+            .scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+    }
+
+
+    // ChatGPT 요청문 자동 생성
+
+    function generatePart7Prompt() {
+
+        const chosen = getSelectedWords();
+
+        if (!chosen.length) {
+
+            alert("단어를 먼저 선택해 주세요.");
+            return;
+
+        }
+
+        if (chosen.length > 30) {
 
             alert(
-                "한글 인코딩을 확인해 주세요.\n" +
-                "엑셀에서 CSV UTF-8 형식으로 저장해 주세요."
+                "자연스러운 지문을 위해 " +
+                "한 번에 30개 이하의 단어를 선택해 주세요."
             );
 
             return;
+
         }
 
-        importText(text);
+        const difficulty = document
+            .getElementById("difficulty").value;
 
-    } catch (error) {
+        const passageType = document
+            .getElementById("passageType").value;
 
-        alert("파일을 읽지 못했습니다.");
+        const passageLength = document
+            .getElementById("passageLength").value;
 
-    } finally {
+        const includeQuestions = document
+            .getElementById("includeQuestions").checked;
 
-        event.target.value = "";
+        const includeGrammar = document
+            .getElementById("includeGrammar").checked;
 
-    }
-}
+        const vocabulary = chosen.map(
+            (word, index) =>
 
-/* 엑셀 붙여넣기 */
+                (index + 1) + ". " +
+                word.english + " : " +
+                word.meaning
 
-function togglePaste() {
+        ).join("\n");
 
-    const panel = document.getElementById("pastePanel");
+        let prompt = `
+나는 한국인 토익 학습자입니다.
+아래 영어 단어들을 활용해서
+토익 Part 7 학습 자료를 만들어 주세요.
 
-    panel.hidden = !panel.hidden;
+[학습 조건]
 
-    if (!panel.hidden) {
-        document.getElementById("pasteText").focus();
-    }
-}
+- 목표 점수: TOEIC ${difficulty}점
+- 지문 유형: ${passageType}
+- 지문 길이: 영어 ${passageLength}단어 내외
+- 실제 토익과 유사한 비즈니스 상황
+- 기존 시험 문제를 복제하지 말고 새롭게 작성
 
-function importPastedWords() {
+[학습할 단어]
 
-    const input = document.getElementById("pasteText");
+${vocabulary}
 
-    if (!input.value.trim()) {
+[작성 요청]
 
-        alert("단어를 붙여 넣어 주세요.");
-        return;
+1. 선택한 단어를 모두 활용해서
+   자연스러운 영어 지문을 작성해 주세요.
 
-    }
+2. 선택한 단어는 지문에서 굵게 표시해 주세요.
+   문맥에 따라 시제, 복수형, 수동태 등으로
+   변형해도 됩니다.
 
-    if (importText(input.value)) {
+3. 제공한 한글 뜻에 맞는 의미로
+   단어를 사용해 주세요.
 
-        input.value = "";
+4. 모든 단어를 한 지문에 넣기 어려우면
+   지문을 두 개 이상으로 나누어 주세요.
 
-        document.getElementById("pastePanel").hidden = true;
+5. 영어 지문을 먼저 보여주고,
+   그 아래에 전체 한글 해석을 작성해 주세요.
 
-    }
-}
+6. 한글 해석은 생략하지 말고
+   원문의 모든 문장을 번역해 주세요.
 
-/* 단어장 전환 */
+7. 학습 단어를 다음 형식의 표로 정리해 주세요.
 
-function changeTab(tab) {
+   기본형 | 지문 속 형태 | 품사 | 문맥상 뜻
 
-    currentTab = tab;
+8. 선택한 단어 중 빠진 단어가 없는지
+   마지막에 확인해 주세요.
+`;
 
-    selected.clear();
-    revealed.clear();
+        if (includeGrammar) {
 
-    document.getElementById("studyTab")
-        .classList.toggle("active", tab === "study");
+            prompt += `
 
-    document.getElementById("masteredTab")
-        .classList.toggle("active", tab === "mastered");
+9. 지문에서 중요한 문법 3가지를 골라
+   영어 초급자도 이해할 수 있도록
+   주어, 동사, 목적어, 수식어 및 어순을
+   단계적으로 설명해 주세요.
+`;
 
-    render();
-}
-
-/* 현재 표시할 단어 */
-
-function getVisibleWords() {
-
-    const search = document
-        .getElementById("searchInput")
-        .value.trim().toLowerCase();
-
-    return words.filter(w => {
-
-        const matchesTab =
-            currentTab === "mastered"
-                ? w.mastered
-                : !w.mastered;
-
-        const matchesSearch =
-            w.english.toLowerCase().includes(search) ||
-            w.meaning.toLowerCase().includes(search);
-
-        return matchesTab && matchesSearch;
-
-    });
-}
-
-/* 단어 숨기기 및 보기 */
-
-function resetRevealed() {
-
-    revealed.clear();
-    render();
-
-}
-
-function toggleCell(index, field) {
-
-    const item = words[index];
-
-    if (!item) return;
-
-    const key = item.id + "-" + field;
-
-    if (revealed.has(key)) {
-        revealed.delete(key);
-    } else {
-        revealed.add(key);
-    }
-
-    render();
-}
-
-function showAll() {
-
-    document.getElementById("hideEnglish").checked = false;
-    document.getElementById("hideMeaning").checked = false;
-
-    revealed.clear();
-
-    render();
-}
-
-/* 단어 목록 표시 */
-
-function render() {
-
-    const visible = getVisibleWords();
-
-    const hideEnglish =
-        document.getElementById("hideEnglish").checked;
-
-    const hideMeaning =
-        document.getElementById("hideMeaning").checked;
-
-    const list = document.getElementById("wordList");
-
-    list.innerHTML = visible.map((w, i) => {
-
-        const index = words.indexOf(w);
-
-        const englishHidden =
-            hideEnglish !== revealed.has(w.id + "-english");
-
-        const meaningHidden =
-            hideMeaning !== revealed.has(w.id + "-meaning");
-
-        return `
-
-            <tr>
-
-                <td>
-                    <input type="checkbox"
-                           aria-label="단어 선택"
-                           ${selected.has(w.id) ? "checked" : ""}
-                           onchange="selectWord(${index}, this.checked)">
-                </td>
-
-                <td>${i + 1}</td>
-
-                <td class="word-cell">
-
-                    <button
-                        class="cell-button ${englishHidden ? "concealed" : ""}"
-                        onclick="toggleCell(${index}, 'english')">
-
-                        ${englishHidden
-                            ? "클릭하여 보기"
-                            : safe(w.english)}
-
-                    </button>
-
-                </td>
-
-                <td>
-
-                    <button
-                        class="cell-button ${meaningHidden ? "concealed" : ""}"
-                        onclick="toggleCell(${index}, 'meaning')">
-
-                        ${meaningHidden
-                            ? "클릭하여 보기"
-                            : safe(w.meaning)}
-
-                    </button>
-
-                </td>
-
-            </tr>
-
-        `;
-
-    }).join("");
-
-    const empty = document.getElementById("emptyMessage");
-
-    empty.hidden = visible.length !== 0;
-
-    empty.textContent = words.length === 0
-        ? "학습할 단어를 업로드해 주세요."
-        : "표시할 단어가 없습니다.";
-
-    updateStats();
-    updateSelection();
-}
-
-/* 단어 선택 */
-
-function selectWord(index, checked) {
-
-    const item = words[index];
-
-    if (!item) return;
-
-    if (checked) {
-        selected.add(item.id);
-    } else {
-        selected.delete(item.id);
-    }
-
-    updateSelection();
-}
-
-function selectAllWords(checked) {
-
-    getVisibleWords().forEach(w => {
-
-        if (checked) {
-            selected.add(w.id);
-        } else {
-            selected.delete(w.id);
         }
 
-    });
+        if (includeQuestions) {
 
-    render();
-}
+            prompt += `
 
-function updateSelection() {
+[독해 문제]
 
-    const count = selected.size;
+- 실제 토익 Part 7 형식의 객관식 문제 3개
+- 문제와 보기 4개는 영어로 작성
+- 정답과 한글 해설은 모든 문제 뒤에 표시
+- 정답의 근거가 되는 지문 문장도 제시
+`;
 
-    const visible = getVisibleWords();
+        }
 
-    const checkedCount = visible.filter(w =>
-        selected.has(w.id)
-    ).length;
+        prompt += `
 
-    const selectAll = document.getElementById("selectAll");
+영어 지문과 한글 해석을 명확히 구분하고
+학습하기 편한 형식으로 정리해 주세요.
+`;
 
-    selectAll.checked =
-        visible.length > 0 &&
-        checkedCount === visible.length;
+        document.getElementById("generatedPrompt").value =
+            prompt.trim();
 
-    selectAll.indeterminate =
-        checkedCount > 0 &&
-        checkedCount < visible.length;
+        document.getElementById("promptArea").hidden = false;
 
-    const moveButton = document.getElementById("moveButton");
-
-    moveButton.textContent =
-        (currentTab === "study"
-            ? "✓ 외운 단어장으로 이동"
-            : "↩ 암기할 단어장으로 이동") +
-        " (" + count + ")";
-
-    moveButton.disabled = count === 0;
-
-    document.getElementById("deleteButton").disabled =
-        count === 0;
-}
-
-/* 선택 단어 이동 */
-
-function moveSelectedWords() {
-
-    if (selected.size === 0) return;
-
-    const nextWords = words.map(w =>
-
-        selected.has(w.id)
-
-            ? {
-                ...w,
-                mastered: currentTab === "study"
-            }
-
-            : w
-
-    );
-
-    if (!saveWords(nextWords)) return;
-
-    selected.clear();
-    revealed.clear();
-
-    render();
-}
-
-/* 단어 삭제 */
-
-function deleteSelectedWords() {
-
-    if (!selected.size) return;
-
-    if (!confirm(
-        selected.size + "개 단어를 삭제할까요?"
-    )) {
-        return;
-    }
-
-    const nextWords = words.filter(w =>
-        !selected.has(w.id)
-    );
-
-    if (!saveWords(nextWords)) return;
-
-    selected.clear();
-    revealed.clear();
-
-    render();
-}
-
-/* 검색 */
-
-function searchWords() {
-
-    selected.clear();
-    revealed.clear();
-
-    render();
-}
-
-/* 순서 섞기 */
-
-function shuffleWords() {
-
-    const nextWords = [...words];
-
-    for (let i = nextWords.length - 1; i > 0; i--) {
-
-        const j = Math.floor(
-            Math.random() * (i + 1)
-        );
-
-        [nextWords[i], nextWords[j]] =
-            [nextWords[j], nextWords[i]];
-
-    }
-
-    if (!saveWords(nextWords)) return;
-
-    selected.clear();
-    revealed.clear();
-
-    render();
-}
-
-/* 암기 현황 */
-
-function updateStats() {
-
-    const total = words.length;
-
-    const mastered = words.filter(w =>
-        w.mastered
-    ).length;
-
-    const percent = total
-        ? Math.round(mastered / total * 100)
-        : 0;
-
-    document.getElementById("totalCount").textContent =
-        total;
-
-    document.getElementById("studyCount").textContent =
-        total - mastered;
-
-    document.getElementById("masteredCount").textContent =
-        mastered;
-
-    document.getElementById("progressBar").style.width =
-        percent + "%";
-
-    document.getElementById("progressText").textContent =
-        "전체 암기율 " + percent + "%";
-}
-
-/* 단어장 백업 */
-
-function csvCell(value) {
-
-    let text = String(value ?? "");
-
-    // 엑셀에서 수식으로 실행되는 것을 방지
-    if (/^[\s]*[=+\-@]/.test(text)) {
-        text = "'" + text;
-    }
-
-    return '"' + text.replace(/"/g, '""') + '"';
-}
-
-function exportWords() {
-
-    if (words.length === 0) {
-
-        alert("백업할 단어가 없습니다.");
-        return;
-
-    }
-
-    const rows = [
-        ["English", "Meaning", "Status"],
-
-        ...words.map(w => [
-
-            w.english,
-            w.meaning,
-
-            w.mastered
-                ? "암기 완료"
-                : "암기 필요"
-
-        ])
-    ];
-
-    const csv = rows.map(row =>
-        row.map(csvCell).join(",")
-    ).join("\r\n");
-
-    const blob = new Blob(
-        ["\uFEFF" + csv],
-        { type: "text/csv;charset=utf-8;" }
-    );
-
-    const url = URL.createObjectURL(blob);
-
-    const link = document.createElement("a");
-
-    link.href = url;
-
-    link.download =
-        "My-Vocabulary-" +
-        new Date().toISOString().slice(0, 10) +
-        ".csv";
-
-    document.body.appendChild(link);
-
-    link.click();
-    link.remove();
-
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
-/* 앱 시작 */
-
-loadWords();
-render();
-
-</script>
-
-<script>
-
-if ("serviceWorker" in navigator) {
-
-    window.addEventListener("load", () => {
-
-        navigator.serviceWorker
-            .register("./sw.js")
-
-            .then(() => {
-                console.log("PWA 등록 완료");
-            })
-
-            .catch(error => {
-                console.error("PWA 등록 실패", error);
+        document.getElementById("promptArea")
+            .scrollIntoView({
+                behavior: "smooth",
+                block: "start"
             });
 
-    });
+    }
 
-}
+
+    // 프롬프트 복사
+
+    async function copyPrompt() {
+
+        const input = document
+            .getElementById("generatedPrompt");
+
+        if (!input.value.trim()) {
+
+            alert("프롬프트를 먼저 만들어 주세요.");
+            return;
+
+        }
+
+        try {
+
+            await navigator.clipboard.writeText(input.value);
+
+            alert(
+                "복사 완료!\n" +
+                "ChatGPT를 열고 붙여넣어 주세요."
+            );
+
+        } catch (error) {
+
+            input.focus();
+            input.select();
+
+            input.setSelectionRange(
+                0, input.value.length
+            );
+
+            let copied = false;
+
+            try {
+
+                copied = document.execCommand("copy");
+
+            } catch (error) {
+
+                copied = false;
+
+            }
+
+            if (copied) {
+
+                alert("복사 완료!");
+
+            } else {
+
+                alert(
+                    "자동 복사가 지원되지 않습니다.\n" +
+                    "내용을 길게 눌러 전체 선택 후 복사해 주세요."
+                );
+
+            }
+
+        }
+
+    }
+
+
+    // ChatGPT 열기
+
+    function openChatGPT() {
+
+        const prompt = document
+            .getElementById("generatedPrompt").value;
+
+        if (!prompt.trim()) {
+
+            alert("프롬프트를 먼저 만들어 주세요.");
+            return;
+
+        }
+
+        window.open(
+            "https://chatgpt.com/",
+            "_blank",
+            "noopener,noreferrer"
+        );
+
+    }
+
+
+    // 앱 실행
+
+    loadWords();
+    render();
+
+
+    // PWA 오프라인 기능
+
+    if ("serviceWorker" in navigator) {
+
+        window.addEventListener("load", () => {
+
+            navigator.serviceWorker
+                .register("./sw.js")
+                .catch(error => {
+
+                    console.error(
+                        "PWA 등록 실패",
+                        error
+                    );
+
+                });
+
+        });
+
+    }
 
 </script>
-
-
-
 
 </body>
 </html>
