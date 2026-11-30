@@ -1,0 +1,22 @@
+
+{
+    "id": "./",
+    "name": "My English Journey",
+    "short_name": "My English",
+    "description": "나만의 영어 단어 암기장",
+    "lang": "ko",
+    "start_url": "./index.html",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "portrait",
+    "background_color": "#f7f8fa",
+    "theme_color": "#243b64",
+    "icons": [
+        {
+            "src": "icon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any"
+        }
+    ]
+}

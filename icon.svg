@@ -1,0 +1,46 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 180 180">
+
+    <rect width="180" height="180"
+          rx="38" fill="#243b64"/>
+
+    <path
+        d="M90 60 Q62 40 35 53 V118
+           Q62 105 90 125
+           Q118 105 145 118 V53
+           Q118 40 90 60Z"
+        fill="none"
+        stroke="white"
+        stroke-width="5"
+        stroke-linejoin="round"/>
+
+    <path d="M90 60 V125"
+          stroke="white"
+          stroke-width="4"/>
+
+    <g stroke="white"
+       stroke-width="2.5"
+       stroke-linecap="round"
+       fill="none">
+
+        <path d="M47 68 Q63 64 78 73"/>
+        <path d="M47 81 Q63 77 78 86"/>
+        <path d="M47 94 Q63 90 78 99"/>
+
+        <path d="M102 73 Q117 64 133 68"/>
+        <path d="M102 86 Q117 77 133 81"/>
+        <path d="M102 99 Q117 90 133 94"/>
+
+    </g>
+
+    <text x="90" y="151"
+          fill="white"
+          text-anchor="middle"
+          font-size="13"
+          font-family="Arial"
+          letter-spacing="3">
+        ENGLISH
+    </text>
+
+</svg>
