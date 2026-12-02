@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "my-english-journey-v2";
+const CACHE_NAME = "my-english-journey-v3";
 
 const APP_FILES = [
     "./",
@@ -22,15 +22,14 @@ self.addEventListener("install", event => {
 
 });
 
-// 이전 버전 캐시 정리
+// 이전 버전 캐시 삭제
 
 self.addEventListener("activate", event => {
 
     event.waitUntil(
 
-        caches.keys().then(keys =>
-
-            Promise.all(
+        caches.keys()
+            .then(keys => Promise.all(
 
                 keys
                     .filter(key =>
@@ -39,71 +38,81 @@ self.addEventListener("activate", event => {
                     )
                     .map(key => caches.delete(key))
 
-            )
-
-        ).then(() => self.clients.claim())
+            ))
+            .then(() => self.clients.claim())
 
     );
 
 });
 
-// 인터넷 없이도 앱 실행
+// 인터넷 연결 시 최신 파일 사용
+// 인터넷이 없으면 저장된 파일 사용
 
 self.addEventListener("fetch", event => {
 
-    if (event.request.method !== "GET") return;
+    const request = event.request;
 
-    if (
-        new URL(event.request.url).origin !==
-        self.location.origin
-    ) return;
+    if (request.method !== "GET") return;
+
+    const url = new URL(request.url);
+
+    if (url.origin !== self.location.origin) return;
+
+    if (!url.pathname.startsWith(
+        new URL(self.registration.scope).pathname
+    )) return;
 
     event.respondWith(
 
-        fetch(event.request)
+        (async () => {
 
-            .then(response => {
+            try {
+
+                const response = await fetch(request);
 
                 if (response.ok) {
 
-                    const copy = response.clone();
+                    try {
 
-                    event.waitUntil(
+                        const cache = await caches.open(CACHE_NAME);
 
-                        caches.open(CACHE_NAME)
-                            .then(cache =>
-                                cache.put(event.request, copy)
-                            )
+                        await cache.put(
+                            request,
+                            response.clone()
+                        );
 
-                    );
+                    } catch (error) {
+
+                        console.error("캐시 저장 실패", error);
+
+                    }
 
                 }
 
                 return response;
 
-            })
+            } catch (error) {
 
-            .catch(async () => {
+                const cache = await caches.open(CACHE_NAME);
 
-                const cached = await caches.match(
-                    event.request
-                );
+                const cached = await cache.match(request);
 
                 if (cached) return cached;
 
-                if (event.request.mode === "navigate") {
+                if (request.mode === "navigate") {
 
-                    const page = await caches.match(
-                        "./index.html"
-                    );
+                    const fallback =
+                        await cache.match("./index.html");
 
-                    if (page) return page;
+                    if (fallback) return fallback;
 
                 }
 
                 return Response.error();
 
-            })
+            }
+
+        })()
 
     );
 
