@@ -272,12 +272,24 @@ td {
 
 .sound-button {
     background: transparent;
-    color: #64748b;
+    color: var(--navy);
     width: 28px;
     min-height: 44px;
-    padding: 2px;
-    font-size: 12px;
+    padding: 0;
     border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sound-button svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.sound-button:active {
+    opacity: 0.5;
 }
 
 .playing-row {
@@ -422,7 +434,7 @@ select {
     }
 
     .sound-col {
-        width: 42px;
+        width: 30px;
     }
 
     .word-cell {
@@ -698,7 +710,7 @@ select {
                 </th>
 
                 <th class="number-col">No.</th>
-                <th class="sound-col">🔊</th>
+                <th class="sound-col"></th>
                 <th class="english-col">English</th>
                 <th>Meaning</th>
 
@@ -903,6 +915,33 @@ let cancelCurrentSpeech = null;
 let cancelCurrentDelay = null;
 
 const $ = id => document.getElementById(id);
+
+const PLAY_ICON = `
+<svg viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true">
+    <circle cx="12" cy="12" r="10"/>
+    <path d="M10 8L16 12L10 16Z"/>
+</svg>
+`;
+
+const STOP_ICON = `
+<svg viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true">
+    <circle cx="12" cy="12" r="10"/>
+    <rect x="9" y="9"
+        width="6" height="6" rx="0.5"/>
+</svg>
+`;
 
 function createId() {
     return Date.now().toString(36) +
@@ -1337,7 +1376,7 @@ function render() {
                 <button class="sound-button"
                     aria-label="영어 발음 듣기"
                     onclick="playSingleWord(${index})">
-                    ${playingWordId === word.id ? "▶" : "🔊"}
+                   ${playingWordId === word.id ? STOP_ICON : PLAY_ICON}
                 </button>
 
             </td>
@@ -1888,7 +1927,7 @@ function updatePlayingRows() {
 
         if (button) {
 
-            button.textContent = playing ? "▶" : "🔊";
+            button.innerHTML = playing ? STOP_ICON : PLAY_ICON;
 
         }
 
